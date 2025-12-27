@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  windows:
+    image: dockurr/windows
+    container_name: windows
+    environment:
+      VERSION: "11"
+      USERNAME: "Zun"        # Tạo user
+      PASSWORD: "123456"     # Mật khẩu
+      RAM_SIZE: "8G"         # RAM 8GB
+      CPU_CORES: "4"         # 4 cores
+    devices:
+      - /dev/kvm             # Chú ý: Codespaces không hỗ trợ KVM → có thể lỗi
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8006:8006
+      - 3389:3389/tcp
+      - 3389:3389/udp
+    volumes:
+      - ./windows:/storage
+    restart: always
+    stop_grace_period: 2m
